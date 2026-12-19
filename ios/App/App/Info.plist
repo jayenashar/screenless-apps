@@ -50,7 +50,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Point the Camera takes a photo of whatever your child points the phone at, so the game can guess what it is. The photo is checked on this phone and is never sent anywhere.</string>
+	<string>Point the Camera takes a photo of whatever your child points the phone at around the house or the garden, so the game can work out what it is for the rest of the family to guess. The photo is checked on this phone and is never sent anywhere.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Some games listen to your child: spoken answers, chess moves, karaoke singing, the noise meter and Walkie-Talkie, which sends their voice live to your family's other devices running Screenless.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
