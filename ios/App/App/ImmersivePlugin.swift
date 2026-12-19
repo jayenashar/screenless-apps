@@ -3,8 +3,7 @@ import Capacitor
 import UIKit
 
 /// Gives a running game the whole screen. iOS has no element fullscreen, so
-/// the page asks for this natively: the status bar hides, the home indicator
-/// fades, and the screen stays awake for as long as the game runs.
+/// the page asks for this natively: the status bar hides and the screen stays awake for as long as the game runs.
 @objc(ImmersivePlugin)
 public class ImmersivePlugin: CAPPlugin, CAPBridgedPlugin {
     public let identifier = "ImmersivePlugin"
@@ -28,8 +27,9 @@ public class ImmersivePlugin: CAPPlugin, CAPBridgedPlugin {
         DispatchQueue.main.async {
             UIApplication.shared.isIdleTimerDisabled = isImmersive
             guard let controller = self.bridge?.viewController as? MainViewController else { return }
+            // The home indicator belongs to Capacitor's own SystemBars plugin,
+            // which overrides prefersHomeIndicatorAutoHidden in its module.
             controller.setStatusBarVisible(!isImmersive)
-            controller.isHomeIndicatorHidden = isImmersive
         }
     }
 }
