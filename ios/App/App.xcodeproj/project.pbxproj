@@ -20,6 +20,9 @@
 		5C1E55000000000000010003 /* ImageLabelerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000003 /* ImageLabelerPlugin.swift */; };
 		5C1E55000000000000010004 /* SpeechRecognizerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000004 /* SpeechRecognizerPlugin.swift */; };
 		5C1E55000000000000010005 /* SpeechSynthesizerPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000005 /* SpeechSynthesizerPlugin.swift */; };
+		5C1E55000000000000010006 /* ImmersivePlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000006 /* ImmersivePlugin.swift */; };
+		5C1E55000000000000010007 /* SnapLogPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000007 /* SnapLogPlugin.swift */; };
+		5C1E55000000000000010008 /* MobileNetV2Int8LUT.mlmodel in Sources */ = {isa = PBXBuildFile; fileRef = 5C1E55000000000000000008 /* MobileNetV2Int8LUT.mlmodel */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -38,6 +41,9 @@
 		5C1E55000000000000000003 /* ImageLabelerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImageLabelerPlugin.swift; sourceTree = "<group>"; };
 		5C1E55000000000000000004 /* SpeechRecognizerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechRecognizerPlugin.swift; sourceTree = "<group>"; };
 		5C1E55000000000000000005 /* SpeechSynthesizerPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpeechSynthesizerPlugin.swift; sourceTree = "<group>"; };
+		5C1E55000000000000000006 /* ImmersivePlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ImmersivePlugin.swift; sourceTree = "<group>"; };
+		5C1E55000000000000000007 /* SnapLogPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnapLogPlugin.swift; sourceTree = "<group>"; };
+		5C1E55000000000000000008 /* MobileNetV2Int8LUT.mlmodel */ = {isa = PBXFileReference; lastKnownFileType = file.mlmodel; path = MobileNetV2Int8LUT.mlmodel; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -79,6 +85,9 @@
 				5C1E55000000000000000003 /* ImageLabelerPlugin.swift */,
 				5C1E55000000000000000004 /* SpeechRecognizerPlugin.swift */,
 				5C1E55000000000000000005 /* SpeechSynthesizerPlugin.swift */,
+				5C1E55000000000000000006 /* ImmersivePlugin.swift */,
+				5C1E55000000000000000007 /* SnapLogPlugin.swift */,
+				5C1E55000000000000000008 /* MobileNetV2Int8LUT.mlmodel */,
 				504EC30B1FED79650016851F /* Main.storyboard */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
@@ -176,6 +185,9 @@
 				5C1E55000000000000010003 /* ImageLabelerPlugin.swift in Sources */,
 				5C1E55000000000000010004 /* SpeechRecognizerPlugin.swift in Sources */,
 				5C1E55000000000000010005 /* SpeechSynthesizerPlugin.swift in Sources */,
+				5C1E55000000000000010006 /* ImmersivePlugin.swift in Sources */,
+				5C1E55000000000000010007 /* SnapLogPlugin.swift in Sources */,
+				5C1E55000000000000010008 /* MobileNetV2Int8LUT.mlmodel in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

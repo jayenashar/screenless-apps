@@ -169,7 +169,9 @@ public class SpeechRecognizerPlugin: CAPPlugin, CAPBridgedPlugin {
             if result.isFinal {
                 closeRun()
                 if !transcript.isEmpty {
-                    notifyListeners("final", data: ["runId": runId, "transcript": transcript])
+                    // Every reading the recogniser weighed, best first: a child's word is often not the first.
+                    let alternatives = result.transcriptions.map { $0.formattedString }.filter { !$0.isEmpty }
+                    notifyListeners("final", data: ["runId": runId, "transcript": transcript, "alternatives": alternatives])
                 }
                 emitEnd(runId)
                 return
@@ -182,10 +184,11 @@ public class SpeechRecognizerPlugin: CAPPlugin, CAPBridgedPlugin {
             }
             return
         }
-        if error != nil {
+        if let error = error as NSError? {
             closeRun()
             // iOS reports "no speech detected" (kAFAssistantErrorDomain 1110) as an error.
-            emitError(runId, "no-speech")
+            NSLog("Screenless: speech recogniser run %d ended with %@ %d", runId, error.domain, error.code)
+            notifyListeners("error", data: ["runId": runId, "error": "no-speech", "code": error.code])
             emitEnd(runId)
         }
     }
