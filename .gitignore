@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+# Signing material never belongs in this public repo.
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+*.xcarchive

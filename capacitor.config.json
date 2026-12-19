@@ -1,0 +1,8 @@
+{
+  "appId": "app.web.screen-less",
+  "appName": "Screenless",
+  "webDir": "www",
+  "server": {
+    "url": "https://screenless.jayenashar.org"
+  }
+}

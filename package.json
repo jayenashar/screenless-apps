@@ -1,0 +1,16 @@
+{
+  "name": "screenless-ios",
+  "private": true,
+  "description": "iOS Capacitor shell for the Screenless web app, which it loads from https://screenless.jayenashar.org",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "^8.2.0",
+    "@capacitor/core": "^8.4.2",
+    "@capacitor/haptics": "^8.0.2",
+    "@capacitor/ios": "^8.4.2",
+    "cordova-plugin-ble-peripheral": "^1.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^8.4.2"
+  }
+}
