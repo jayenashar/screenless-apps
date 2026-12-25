@@ -14,7 +14,8 @@ public class SpeechSynthesizerPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynth
     public let jsName = "SpeechSynthesizer"
     public let pluginMethods: [CAPPluginMethod] = [
         CAPPluginMethod(name: "speak", returnType: CAPPluginReturnPromise),
-        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise)
+        CAPPluginMethod(name: "stop", returnType: CAPPluginReturnPromise),
+        CAPPluginMethod(name: "hasVoice", returnType: CAPPluginReturnPromise)
     ]
 
     private let synthesizer = AVSpeechSynthesizer()
@@ -49,7 +50,7 @@ public class SpeechSynthesizerPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynth
             self.cutShort()
 
             let utterance = AVSpeechUtterance(string: text)
-            utterance.voice = AVSpeechSynthesisVoice(language: language)
+            utterance.voice = SpeechSynthesizerPlugin.voice(for: language)
             // Web Speech's rate 1 is the voice's normal pace, which is iOS's default rate.
             utterance.rate = min(max(AVSpeechUtteranceDefaultSpeechRate * rate, AVSpeechUtteranceMinimumSpeechRate), AVSpeechUtteranceMaximumSpeechRate)
             // iOS takes 0.5 to 2; Web Speech takes 0 to 2, so a growl bottoms out at 0.5.
@@ -58,6 +59,44 @@ public class SpeechSynthesizerPlugin: CAPPlugin, CAPBridgedPlugin, AVSpeechSynth
             self.speakingCalls[ObjectIdentifier(utterance)] = call
             self.synthesizer.speak(utterance)
         }
+    }
+
+    /// Answer { language } with { hasVoice }, so the page can warn before a name is
+    /// read by a voice that cannot say it. AVSpeechSynthesisVoice(language:) falls
+    /// back to another region, so the installed voices are matched instead.
+    @objc func hasVoice(_ call: CAPPluginCall) {
+        guard let language = call.getString("language"), !language.isEmpty else {
+            call.reject("language is required")
+            return
+        }
+        call.resolve(["hasVoice": SpeechSynthesizerPlugin.installedLanguages(serving: language).isEmpty == false])
+    }
+
+    /// The system's voice for a tag, found among the installed voices first, so
+    /// yue-HK reaches the zh-HK voice and gu reaches gu-IN.
+    private static func voice(for language: String) -> AVSpeechSynthesisVoice? {
+        let tag = normalise(language)
+        let serving = installedLanguages(serving: language)
+        let best = serving.first { normalise($0) == tag } ?? serving.first
+        return AVSpeechSynthesisVoice(language: best ?? language)
+    }
+
+    /// The languages of the installed voices that can say a tag.
+    private static func installedLanguages(serving language: String) -> [String] {
+        let tag = normalise(language)
+        return AVSpeechSynthesisVoice.speechVoices().map(\.language).filter { serves(voiceLanguage: normalise($0), tag: tag) }
+    }
+
+    /// Whether a voice's language serves a tag, both normalised. A tag with a region
+    /// needs that region, so Mandarin is not Cantonese; a bare tag takes any region;
+    /// Apple names Cantonese zh-HK, so yue and yue-HK take that too.
+    private static func serves(voiceLanguage voice: String, tag: String) -> Bool {
+        let isMatch = tag.contains("-") ? voice == tag : voice.split(separator: "-").first.map(String.init) == tag
+        return isMatch || ((tag == "yue" || tag == "yue-hk") && voice == "zh-hk")
+    }
+
+    private static func normalise(_ tag: String) -> String {
+        tag.replacingOccurrences(of: "_", with: "-").lowercased()
     }
 
     /// Cut the current line short; its speak() resolves.
